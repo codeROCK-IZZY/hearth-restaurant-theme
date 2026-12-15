@@ -1,0 +1,77 @@
+{
+  "theme": "twentytwentyfive",
+  "base": "http://127.0.0.1:8093",
+  "runs": 9,
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/menu/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 9,
+      "kb": {
+        "total": 99.4,
+        "document": 14.8,
+        "script": 25.1,
+        "stylesheet": 0,
+        "font": 52.6,
+        "image": 0,
+        "other": 6.8
+      },
+      "ttfb_ms": 1001,
+      "lcp_ms": 2428,
+      "fcp_ms": 1788,
+      "load_ms": 2828
+    },
+    "/our-story/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 5,
+      "kb": {
+        "total": 88.9,
+        "document": 13.2,
+        "script": 23.1,
+        "stylesheet": 0,
+        "font": 52.6,
+        "image": 0,
+        "other": 0
+      },
+      "ttfb_ms": 3598,
+      "lcp_ms": 4148,
+      "fcp_ms": 4064,
+      "load_ms": 4570
+    },
+    "/truffle-season/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 8,
+      "kb": {
+        "total": 96.8,
+        "document": 13.2,
+        "script": 24.7,
+        "stylesheet": 2.8,
+        "font": 52.6,
+        "image": 0,
+        "other": 3.4
+      },
+      "ttfb_ms": 1116,
+      "lcp_ms": 2636,
+      "fcp_ms": 1836,
+      "load_ms": 2901
+    }
+  }
+}

@@ -1,0 +1,10 @@
+/* Only what theme.json cannot express. */
+.hearth-hero h1 { margin-top: 0.2em; text-wrap: balance; }
+.hearth-kicker { font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0; }
+.hearth-hero .is-style-outline .wp-block-button__link { border: 2px solid currentColor; background: transparent; }
+.hearth-hero .is-style-outline .wp-block-button__link:hover { background: var(--wp--preset--color--paper); color: var(--wp--preset--color--cobalt-deep); }
+.is-style-hearth-sign { margin-inline: 0; border: 3px solid var(--wp--preset--color--cobalt-deep); border-radius: 18px; background: var(--wp--preset--color--mustard); color: var(--wp--preset--color--ink); padding: var(--wp--preset--spacing--40); box-shadow: 6px 6px 0 var(--wp--preset--color--cobalt-deep); }
+.is-style-hearth-sign p { font-weight: 700; }
+:where(.wp-site-blocks) :focus-visible { outline: 3px solid var(--wp--preset--color--cobalt); outline-offset: 2px; }
+.skip-link:focus { background: var(--wp--preset--color--mustard); color: var(--wp--preset--color--ink); }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

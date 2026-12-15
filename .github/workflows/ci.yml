@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Coding standards, PHP and JSON
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+          coverage: none
+      - run: composer install --no-interaction --no-progress
+      - name: WordPress coding standards (WPCS 3, PHPCompatibility 8.1+)
+        run: vendor/bin/phpcs
+      - name: PHP syntax on 8.1
+        run: |
+          docker run --rm -v "$PWD:/t" -w /t php:8.1-cli sh -c 'for f in functions.php patterns/*.php eval/seed.php; do php -l "$f" || exit 1; done'
+      - name: theme.json and style variations parse, use schema version 3
+        run: |
+          for f in theme.json styles/*.json; do
+            node -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")); if (j.version!==3) { console.error(process.argv[1]+": version "+j.version); process.exit(1) }' "$f"
+          done
+      - name: Every colour pair the templates use passes WCAG AA, in every style variation
+        run: node tests/contrast.cjs
+      - name: Every template and part is balanced block markup
+        run: |
+          for f in templates/*.html parts/*.html; do
+            o=$(grep -o '<!-- wp:[a-z/-]* ' "$f" | wc -l)
+            c=$(grep -o '<!-- /wp:' "$f" | wc -l)
+            s=$(grep -o '<!-- wp:[^>]*/-->' "$f" | wc -l)
+            [ $((o - s)) -eq "$c" ] || { echo "$f: $o opening, $s self-closing, $c closing"; exit 1; }
+          done
+
+  browser:
+    name: WordPress ${{ matrix.label }}, Hearth vs Twenty Twenty-Five
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: "6.6 (oldest supported)"
+            image: wordpress:6.6-php8.3-apache
+          - label: "latest"
+            image: wordpress:php8.3-apache
+    env:
+      WP_IMAGE: ${{ matrix.image }}
+      RMO_DIR: ${{ github.workspace }}/restaurant-menu-orders
+    steps:
+      - uses: actions/checkout@v4
+      - name: The menu plugin the menu page is built with
+        uses: actions/checkout@v4
+        with:
+          repository: codeROCK-IZZY/restaurant-menu-orders
+          path: restaurant-menu-orders
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+        working-directory: eval
+      - run: npx playwright-core install --with-deps chromium
+        working-directory: eval
+      - name: Templates answer, no PHP notices, axe and page weight on both themes
+        run: bash eval/run.sh
+      - name: Hearth has no axe violations on any measured page
+        run: |
+          node -e '
+            const r = require("./eval/reports/hearth.json");
+            let bad = 0;
+            for (const [p, v] of Object.entries(r.pages)) for (const w of ["desktop", "phone"]) for (const x of v.axe[w]) { bad += x.nodes; console.log(p, w, x.id, x.nodes); }
+            process.exit(bad ? 1 : 0);'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison-${{ strategy.job-index }}
+          path: eval/reports/
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest git /repo --no-banner

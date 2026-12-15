@@ -1,0 +1,98 @@
+{
+  "theme": "hearth",
+  "base": "http://127.0.0.1:8093",
+  "runs": 9,
+  "axe_tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "pages": {
+    "/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 5,
+      "kb": {
+        "total": 40,
+        "document": 13.5,
+        "script": 23.1,
+        "stylesheet": 0,
+        "font": 0,
+        "image": 0,
+        "other": 3.4
+      },
+      "ttfb_ms": 1132,
+      "lcp_ms": 2332,
+      "fcp_ms": 2192,
+      "load_ms": 2587
+    },
+    "/menu/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 8,
+      "kb": {
+        "total": 46.5,
+        "document": 14.5,
+        "script": 25.1,
+        "stylesheet": 0,
+        "font": 0,
+        "image": 0,
+        "other": 6.8
+      },
+      "ttfb_ms": 923,
+      "lcp_ms": 2204,
+      "fcp_ms": 1724,
+      "load_ms": 2769
+    },
+    "/our-story/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 5,
+      "kb": {
+        "total": 39.2,
+        "document": 12.7,
+        "script": 23.1,
+        "stylesheet": 0,
+        "font": 0,
+        "image": 0,
+        "other": 3.4
+      },
+      "ttfb_ms": 1339,
+      "lcp_ms": 2576,
+      "fcp_ms": 2188,
+      "load_ms": 2729
+    },
+    "/truffle-season/": {
+      "status": 200,
+      "axe": {
+        "desktop": [],
+        "phone": []
+      },
+      "requests": 5,
+      "kb": {
+        "total": 38.6,
+        "document": 12,
+        "script": 23.1,
+        "stylesheet": 0,
+        "font": 0,
+        "image": 0,
+        "other": 3.4
+      },
+      "ttfb_ms": 1453,
+      "lcp_ms": 1908,
+      "fcp_ms": 1908,
+      "load_ms": 2107
+    }
+  }
+}
