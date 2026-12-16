@@ -42,7 +42,7 @@ jobs:
           done
 
   browser:
-    name: WordPress ${{ matrix.label }}, Hearth vs Twenty Twenty-Five
+    name: WordPress ${{ matrix.label }}, Hearth vs the default theme
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

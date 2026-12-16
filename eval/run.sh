@@ -27,7 +27,11 @@ echo "WordPress $WPV"
 SHARED="/menu/,/our-story/,/truffle-season/"
 OTHER="/no-such-page/ /?s=pizza /category/uncategorized/ /truffle-season/ /menu/ /our-story/ /"
 
-for THEME in hearth twentytwentyfive; do
+# Compare with the default theme that ships with this WordPress version (Twenty Twenty-Five
+# arrived in 6.7; 6.6 ships Twenty Twenty-Four).
+BASELINE=twentytwentyfive
+wp theme is-installed twentytwentyfive || BASELINE=twentytwentyfour
+for THEME in hearth "$BASELINE"; do
   wp theme activate "$THEME" >/dev/null
   wp eval 'file_put_contents( WP_CONTENT_DIR . "/debug.log", "" );' >/dev/null
   for P in $OTHER; do
@@ -40,5 +44,5 @@ for THEME in hearth twentytwentyfive; do
   [ -z "$LOG" ] || fail "$THEME logged PHP notices: $LOG"
   echo " - $THEME: every template answered, no PHP notices or warnings"
 done
-"$NODE" compare.cjs reports/hearth.json reports/twentytwentyfive.json "$WPV" > reports/comparison.md
+"$NODE" compare.cjs reports/hearth.json "reports/$BASELINE.json" "$WPV" > reports/comparison.md
 cat reports/comparison.md
